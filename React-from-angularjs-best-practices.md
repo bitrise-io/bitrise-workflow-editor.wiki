@@ -35,4 +35,4 @@ const StepItem = ({ strings: { string1 } }) => { ... };
 
 ## Differentiate angular react wrappers
 
-In order to easily distinguish react wrappers and simple angular components we should use some sort of convention. We started to apply a prefix `r- to these components. Upon registration we need to use `PascalCase` but in html it's converted to `snake-case` by `react2angular` (convention over configuration approach).
+In order to easily distinguish react wrappers and simple angular components we should use some sort of convention. We started to apply a prefix `r-` to these components. Upon registration we need to use `PascalCase` but in html it's converted to `snake-case` by `react2angular` (convention over configuration approach).
