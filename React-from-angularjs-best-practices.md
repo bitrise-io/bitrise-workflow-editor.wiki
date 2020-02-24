@@ -12,8 +12,23 @@ class Something { ... }
 
 // some_old_file.js.erb
 import Something from './something';
-angular.factory("blabla", function() { return new Something(); });  
+angular.factory("blabla", function() { return new Something(); });
 ```
+
+## Bottom -> up approach
+
+In order to keep things simple, we should start convert items from "leaves" to roots in angular templates. That means start elements from bottom (without children) and move to the top. During the way you can compose already existing elements e.g
+
+```
+step-list (angular)
+  Step (react)
+  | -> StepVersion (react)
+  | -> StepDescription (react)
+```
+
+## Use safe-digest everywhere
+
+When communicating from react context to angular we need to call `$scope.$digest()` in order to trigger the digest cycle. However if we want to share functions between react and angular that's gonna be a problem, since `$digest` is causing error inside an already started cycle (in angular context). For that's reason you could use `safeDigest($scope)` from `react-compat` service. That only triggers digest outside of the cycle thus make it safe from both contexts.
 
 ## Beware of constant references due to property bindings
 
@@ -29,10 +44,11 @@ example:
 // foo.slim
 <r-step-item strings="{ 'string1': "#{ data[:something][:string] }" }" />
 
-// stepitem.ts
+// stepitem.tsx
 const StepItem = ({ strings: { string1 } }) => { ... };
 ```
 
 ## Differentiate angular react wrappers
 
 In order to easily distinguish react wrappers and simple angular components we should use some sort of convention. We started to apply a prefix `r-` to these components. Upon registration we need to use `PascalCase` but in html it's converted to `snake-case` by `react2angular` (convention over configuration approach).
+
